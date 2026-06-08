@@ -240,7 +240,7 @@ export default function Home() {
             initial="hidden"
             whileInView="visible"
             viewport={viewportOnce}
-            className="flex flex-wrap justify-center items-center gap-6 sm:gap-8 md:gap-12 lg:gap-16"
+            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6"
           >
             {[
               { name: "Cranex Limited", loc: "Sahibabad" },
@@ -252,12 +252,12 @@ export default function Home() {
               <motion.div
                 key={i}
                 variants={scaleIn}
-                className="flex flex-col items-center gap-1 group"
+                className="flex flex-col items-center gap-1.5 group bg-card border border-border p-4 hover:border-primary/40 transition-colors text-center"
               >
-                <div className="flex items-center gap-2 text-foreground font-bold text-base md:text-lg uppercase tracking-wider group-hover:text-primary transition-colors">
-                  <Building2 className="w-5 h-5 text-primary shrink-0" />
-                  <span>{client.name}</span>
-                </div>
+                <Building2 className="w-6 h-6 text-primary shrink-0 group-hover:scale-110 transition-transform" />
+                <span className="text-foreground font-bold text-sm uppercase tracking-wide leading-tight group-hover:text-primary transition-colors">
+                  {client.name}
+                </span>
                 <span className="text-xs text-muted-foreground">{client.loc}</span>
               </motion.div>
             ))}
