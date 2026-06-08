@@ -15,9 +15,16 @@ import { requireAdmin } from "./admin";
 
 const router: IRouter = Router();
 
+function serializeService(s: typeof servicesTable.$inferSelect) {
+  return {
+    ...s,
+    createdAt: s.createdAt instanceof Date ? s.createdAt.toISOString() : s.createdAt,
+  };
+}
+
 router.get("/services", async (_req, res): Promise<void> => {
   const services = await db.select().from(servicesTable).orderBy(servicesTable.createdAt);
-  res.json(ListServicesResponse.parse(services));
+  res.json(ListServicesResponse.parse(services.map(serializeService)));
 });
 
 router.get("/services/:id", async (req, res): Promise<void> => {
@@ -36,7 +43,7 @@ router.get("/services/:id", async (req, res): Promise<void> => {
     return;
   }
 
-  res.json(GetServiceResponse.parse(service));
+  res.json(GetServiceResponse.parse(serializeService(service)));
 });
 
 router.post("/services", requireAdmin, async (req, res): Promise<void> => {
@@ -47,7 +54,7 @@ router.post("/services", requireAdmin, async (req, res): Promise<void> => {
   }
 
   const [service] = await db.insert(servicesTable).values(parsed.data).returning();
-  res.status(201).json(GetServiceResponse.parse(service));
+  res.status(201).json(GetServiceResponse.parse(serializeService(service)));
 });
 
 router.patch("/services/:id", requireAdmin, async (req, res): Promise<void> => {
@@ -77,7 +84,7 @@ router.patch("/services/:id", requireAdmin, async (req, res): Promise<void> => {
     return;
   }
 
-  res.json(UpdateServiceResponse.parse(service));
+  res.json(UpdateServiceResponse.parse(serializeService(service)));
 });
 
 router.delete("/services/:id", requireAdmin, async (req, res): Promise<void> => {
