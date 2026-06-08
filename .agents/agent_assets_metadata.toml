@@ -1,0 +1,32 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "xNDsvGbd8eH54eLE1q0Wc"
+uri = "file://artifacts/rr-erectors/public/hero-bg.png"
+type = "image"
+title = "Industrial construction site crane"
+
+[[generated]]
+id = "94NfMVJzM1V9KjcoIHg-Z"
+uri = "file://artifacts/rr-erectors/public/service-eot.png"
+type = "image"
+title = "EOT Crane lifting steel"
+
+[[generated]]
+id = "gbj9zzuY9AYxS0srMCnYj"
+uri = "file://artifacts/rr-erectors/public/service-chimney.png"
+type = "image"
+title = "Industrial Chimney construction"
+
+[[generated]]
+id = "ll5aNhNm4M_WJE1xXfq8i"
+uri = "file://artifacts/rr-erectors/public/service-bridge.png"
+type = "image"
+title = "Bridge Engineering construction"
+
+[[generated]]
+id = "Meu9X6bZ_mdw4q6poIHiH"
+uri = "file://artifacts/rr-erectors/public/service-peb.png"
+type = "image"
+title = "PEB Structural Building"

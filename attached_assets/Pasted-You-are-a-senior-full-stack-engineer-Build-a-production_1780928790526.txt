@@ -1,0 +1,73 @@
+You are a senior full-stack engineer. Build a production-ready, highly professional, multi-page Industrial Website with a Custom Admin Panel for "M/S R.R. ERECTORS". The system must be fully dynamic, responsive, and ready for live deployment on Replit.
+
+---
+### 1. CORE TECH STACK & SYSTEM ARCHITECTURE
+- Backend: Node.js with Express.js framework.
+- Database: MongoDB (using Mongoose object modeling) with full CRUD implementation.
+- Authentication: JSON Web Tokens (JWT) stored securely in HTTP-only cookies for Admin access.
+- Frontend: Fully custom semantic HTML5 pages styled with Tailwind CSS via CDN. 
+- Icons & Fonts: FontAwesome (v6+) icons, Inter/Roboto Google Fonts for a clean heavy-duty look.
+- File Uploads: Multer middleware configured for disk storage or dynamic stream handling.
+
+---
+### 2. DESIGN & VISUAL THEME
+- Strict Color Palette: Premium Industrial Slate/Navy (#0B192C) as primary background/accent, Safety/Industrial Orange (#FF6B00) for highlights, borders, buttons, and call-to-actions, and clean Light Grey/White for content readability.
+- Layout Vibe: Heavy-machinery professional look, structural, robust, bold typography, no complex web cards that clip text, proper paddings, and fully optimized for mobile devices.
+
+---
+### 3. PUBLIC WEBSITE PAGES & FUNCTIONALITIES
+Every page must have a synchronized, sticky navigation bar showing the company name "M/S R.R. ERECTORS", phone numbers, and official GST details, plus a floating WhatsApp contact button linked to +919634119193.
+
+- A. Home Page (`index.html` via Express router):
+  - Hero Section: High-impact header highlighting "40+ Years of Excellence in Heavy Erection & Dismantling". 
+  - Dynamic Service Highlights: Animated grids displaying core specializations.
+  - Live Statistics Counter Component: Years of Experience (40+), Capacity (Up to 150 Tons manually using Winch Machines & Derricks), Erection Completed (5000+ Tons).
+  - Client Logos Carousel/Grid: Featuring major partner companies like Cranex Limited, Dhiraj Cranes, Century Cranes, S Crane (Maharashtra), Automech Industries.
+  - Lead Generation Form: Captures Name, Phone, Email, Requirement Type, and Message. Saves directly to the MongoDB database.
+
+- B. About Us Page (`about.html`):
+  - Detailed historical breakdown of the company as structural contractors.
+  - Corporate Credentials: Clear layout displaying GSTN: 09AOLPA2418P1ΖΟ.
+  - List of Industries Served: Paper Mills, Sugar Mills, Steel Plants, Cement Industries, Infrastructure sectors, and Heavy Machine Manufacturing units.
+
+- C. Services Page (`services.html`):
+  - Must render dynamically from MongoDB or fall back to an internal JSON array containing detailed service modules:
+    1. EOT Crane & Gantry Goliath Crane Erection, Dismantling & Commissioning (Load Testing, Rail Installations, AMC contracts).
+    2. Industrial Chimneys: Site fabrication, erection using manual derricks, and high-altitude industrial painting.
+    3. Bridge Engineering: River Openweb Bridges, Box-type Bridges, Composite Girders, and Plate Girder deployment.
+    4. Heavy Machinery & Power Sector: Turbines, Alternators, Boiler Tanks, Washers, Heavy Gearboxes, Transformers loading/unloading, lifting, and shifting.
+    5. PEB Structural Buildings: Prefabricated shed installation and manual tool winch erections up to 150 tons.
+
+- D. Projects Gallery Page (`gallery.html`):
+  - A dynamic page that fetches uploaded photos from the MongoDB `Gallery` model.
+  - Client-side filtering system using JS tabs: [All Work], [EOT Cranes], [Industrial Chimneys], [Bridges & Girders], [Heavy Equipment].
+  - Grid layout showing project image cards with titles, tags, and timestamps.
+
+- E. Contact Page (`contact.html`):
+  - Full address, active click-to-call links (+919634119193, +919411068202), corporate email (rrerectors786@gmail.com).
+  - Embedded functional Google Map placeholder and an advanced industrial inquiry form.
+
+---
+### 4. SECURE CUSTOM ADMIN PANEL (`/admin`)
+Provide a complete dashboard UI accessible only via a secure password login screen.
+
+- Admin Login (`/admin/login`): Setup simple environment variable credentials (e.g., ADMIN_USER, ADMIN_PASS) with secure JWT generation.
+- Dashboard Overview (`/admin/dashboard`): 
+  - Displays total counts of submissions received from public contact forms.
+  - Live dynamic data grid showing all customer messages/leads with a mark-as-resolved flag.
+- Services CRUD Manager: Admin form to add, update descriptions, or remove service details dynamically on the public page.
+- Gallery Manager Dashboard: 
+  - File upload interface using Multer. Admins can upload new project photos, assign them a category (Crane, Chimney, Bridge, Machinery), and add a title.
+
+---
+### 5. DATABASE SCHEMA MODELS (MongoDB Mongoose)
+1. `Inquiry`: { name, phone, email, projectType, message, status (New/Resolved), date }
+2. `ServiceItem`: { title, slug, icon, shortDesc, detailedBody, category }
+3. `GalleryItem`: { imageUrl, title, category, uploadDate }
+
+---
+### 6. DEPLOYMENT & POLISH REQUIREMENTS
+- Provide complete code with zero placeholders or truncated strings.
+- Add robust Express error-handling middleware.
+- Create seed data logic so that when the server boots up for the first time, the core services and placeholder items are auto-populated in MongoDB.
+- Ensure all API endpoints (`/api/login`, `/api/services`, `/api/gallery`, `/api/messages`) are fully operational, restful, and tested.
