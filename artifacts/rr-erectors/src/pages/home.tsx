@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Link } from "wouter";
 import { motion, useInView } from "framer-motion";
-import { ArrowRight, Building2, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { fadeUp, fadeIn, fadeLeft, fadeRight, staggerContainer, scaleIn, viewportOnce } from "@/lib/animations";
 import { useCountUp } from "@/hooks/use-count-up";
@@ -217,48 +217,6 @@ export default function Home() {
                 <p className="text-4xl font-black text-primary/20 group-hover:text-primary/40 transition-colors mb-3 leading-none">{item.num}</p>
                 <h3 className="text-base font-bold uppercase tracking-tight mb-2">{item.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── Clients ── */}
-      <section className="py-14 md:py-16 bg-background border-b border-border">
-        <div className="container mx-auto px-4 md:px-6">
-          <motion.h2
-            variants={fadeIn}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-            className="text-center text-xs font-bold uppercase tracking-widest text-muted-foreground mb-8"
-          >
-            Trusted Vendor For
-          </motion.h2>
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6"
-          >
-            {[
-              { name: "Cranex Limited", loc: "Sahibabad" },
-              { name: "Dhiraj Cranes", loc: "Ghaziabad" },
-              { name: "Century Cranes", loc: "Faridabad" },
-              { name: "S Crane", loc: "Maharashtra" },
-              { name: "Automech Industries", loc: "Ghaziabad" },
-            ].map((client, i) => (
-              <motion.div
-                key={i}
-                variants={scaleIn}
-                className="flex flex-col items-center gap-1.5 group bg-card border border-border p-4 hover:border-primary/40 transition-colors text-center"
-              >
-                <Building2 className="w-6 h-6 text-primary shrink-0 group-hover:scale-110 transition-transform" />
-                <span className="text-foreground font-bold text-sm uppercase tracking-wide leading-tight group-hover:text-primary transition-colors">
-                  {client.name}
-                </span>
-                <span className="text-xs text-muted-foreground">{client.loc}</span>
               </motion.div>
             ))}
           </motion.div>
